@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="id" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Haflatul Wada - SDIT Persis Tarogong</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="/_sdk/data_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&amp;family=Amiri:wght@400;700&amp;family=Poppins:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: '#1a2744',
+                        navyLight: '#2a3f6b',
+                        gold: '#d4a853',
+                        goldLight: '#f0d48a',
+                        cream: '#faf6f0',
+                        warmWhite: '#fefcf9'
+                    },
+                    fontFamily: {
+                        display: ['Playfair Display', 'serif'],
+                        arabic: ['Amiri', 'serif'],
+                        body: ['Poppins', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+  <style>
+        html, body { height: 100%; margin: 0; }
+        .app-wrapper { height: 100%; overflow-y: auto; overflow-x: hidden; }
+        
+        @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+        @keyframes fadeUp { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+        @keyframes shimmer { 0%{background-position:-200% 0} 100%{background-position:200% 0} }
+        @keyframes pulse-gold { 0%,100%{box-shadow:0 0 0 0 rgba(212,168,83,0.4)} 70%{box-shadow:0 0 0 15px rgba(212,168,83,0)} }
+        @keyframes confetti-fall { 0%{transform:translateY(-100%) rotate(0deg);opacity:1} 100%{transform:translateY(800%) rotate(720deg);opacity:0} }
+        @keyframes twinkle { 0%,100%{opacity:0.3} 50%{opacity:1} }
+        
+        .animate-float { animation: float 3s ease-in-out infinite; }
+        .animate-fade-up { animation: fadeUp 0.8s ease forwards; }
+        .animate-shimmer { background: linear-gradient(90deg, #d4a853 25%, #f0d48a 50%, #d4a853 75%); background-size: 200% 100%; animation: shimmer 3s infinite; }
+        .animate-pulse-gold { animation: pulse-gold 2s infinite; }
+        
+        .section-hidden { opacity: 0; transform: translateY(40px); transition: all 0.8s cubic-bezier(0.4,0,0.2,1); }
+        .section-visible { opacity: 1; transform: translateY(0); }
+        
+        .ornament-border { border-image: linear-gradient(135deg, #d4a853, #1a2744, #d4a853) 1; }
+        
+        .particle {
+            position: absolute; width: 6px; height: 6px; border-radius: 50%;
+            background: rgba(212,168,83,0.6); animation: twinkle 2s infinite;
+        }
+        
+        .confetti-piece {
+            position: fixed; width: 10px; height: 10px; top: -10px;
+            animation: confetti-fall 3s ease-in forwards; z-index: 9999; pointer-events: none;
+        }
+        
+        .gallery-item { transition: transform 0.3s; cursor: pointer; }
+        .gallery-item:hover { transform: scale(1.05); }
+        
+        .lightbox { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.9); z-index:9998; align-items:center; justify-content:center; }
+        .lightbox.active { display:flex; }
+        
+        .islamic-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0L60 30L30 60L0 30Z' fill='none' stroke='%23d4a853' stroke-width='0.5' opacity='0.1'/%3E%3C/svg%3E");
+        }
+        
+        .scroll-smooth { scroll-behavior: smooth; }
+    </style>
+  <style>body { box-sizing: border-box; }</style>
+ <script src="/_sdk/telemetry_sdk.js"></script></head>
+ <body class="h-full font-body bg-cream scroll-smooth">
+  <div class="app-wrapper" id="appWrapper">
+   <!-- COVER SECTION -->
+   <section id="coverSection" class="relative h-full flex flex-col items-center justify-center text-center overflow-hidden bg-navy">
+    <div class="absolute inset-0 opacity-30">
+     <img src="https://iili.io/CKZrpiQ.md.png" alt="SDIT Persis Tarogong" class="w-full h-full object-cover" loading="lazy" onerror="this.style.background='linear-gradient(135deg,#1a2744,#2a3f6b)';this.alt='Building image';">
+    </div>
+    <div class="absolute inset-0 bg-gradient-to-b from-navy/80 via-navy/60 to-navy/90"></div><!-- Particles -->
+    <div id="particles" class="absolute inset-0 pointer-events-none"></div>
+    <div class="relative z-10 px-6 max-w-2xl mx-auto">
+     <div class="animate-float mb-6"><img src="https://iili.io/qBe3sYG.md.png" alt="SDIT Logo" class="w-16 h-16 mx-auto" loading="lazy" onerror="console.error('Logo failed:', this.src); this.style.display='none';">
+     </div>
+     <p class="text-gold font-arabic text-lg mb-2 animate-fade-up" style="animation-delay:0.2s">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</p>
+     <h1 class="font-display text-3xl md:text-5xl text-white font-bold mb-3 animate-fade-up" style="animation-delay:0.4s">Haflatul Wada</h1>
+     <h2 class="font-display text-xl md:text-3xl text-goldLight mb-2 animate-fade-up" style="animation-delay:0.6s">Santri Angkatan XXIII</h2>
+     <p class="text-cream/90 text-base md:text-lg mb-4 animate-fade-up" style="animation-delay:0.8s">SDIT Persis Tarogong</p>
+     <p class="text-cream/80 text-sm mb-2 animate-fade-up" style="animation-delay:0.9s">Tahun Ajaran 2025/2026</p>
+     <div id="guestGreeting" class="my-6 animate-fade-up" style="animation-delay:1s">
+      <p class="text-cream/70 text-sm">Kepada Yth.</p>
+      <p class="text-gold font-display text-xl md:text-2xl font-bold" id="guestName">Bapak/Ibu Tamu Undangan</p>
+     </div><button id="openBtn" class="mt-4 px-8 py-3 bg-gold text-navy font-semibold rounded-full animate-pulse-gold hover:bg-goldLight transition-all animate-fade-up" style="animation-delay:1.2s" onclick="openInvitation()"> <span class="flex items-center gap-2"><i data-lucide="mail-open" class="w-5 h-5"></i> Buka Undangan</span> </button>
+    </div>
+    <div class="absolute bottom-4 text-cream/50 text-xs animate-fade-up" style="animation-delay:1.5s">
+     <i data-lucide="chevrons-down" class="w-5 h-5 mx-auto animate-bounce"></i>
+    </div>
+   </section><!-- MAIN CONTENT (hidden initially) -->
+   <div id="mainContent" class="hidden">
+    <!-- QURAN SECTION -->
+    <section class="section-hidden py-16 px-4 bg-warmWhite islamic-pattern relative">
+     <div class="max-w-2xl mx-auto text-center">
+      <div class="w-20 h-0.5 bg-gold mx-auto mb-8"></div>
+      <p class="font-arabic text-3xl md:text-4xl text-navy leading-relaxed mb-4">رَبِّ زِدْنِي عِلْمًا</p>
+      <p class="text-gold font-display text-lg italic mb-2">"Rabbi zidnii 'ilmaa"</p>
+      <p class="text-navy/70 text-sm">"Ya Tuhanku, tambahkanlah kepadaku ilmu pengetahuan"</p>
+      <p class="text-navy/50 text-xs mt-2">(QS. Thaha: 114)</p>
+      <div class="w-20 h-0.5 bg-gold mx-auto mt-8"></div>
+     </div>
+    </section><!-- PROFIL SEKOLAH -->
+    <section class="section-hidden py-16 px-4 bg-cream">
+     <div class="max-w-3xl mx-auto text-center">
+      <h2 class="font-display text-2xl md:text-3xl text-navy font-bold mb-2">Profil Sekolah</h2>
+      <div class="w-16 h-0.5 animate-shimmer mx-auto mb-8"></div>
+      <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8 border border-gold/20">
+       <h3 class="font-display text-xl text-navy font-bold mb-4">SDIT Persis Tarogong</h3>
+       <p class="text-navy/70 text-sm leading-relaxed mb-6">SDIT Persis Tarogong adalah sekolah dasar Islam terpadu yang berkomitmen membentuk generasi Qurani yang berakhlak mulia, berprestasi, dan siap menghadapi tantangan zaman. Berdiri dengan semangat dakwah dan pendidikan, sekolah ini telah meluluskan banyak santri berprestasi.</p>
+       <div class="grid md:grid-cols-2 gap-4 text-left">
+        <div class="bg-cream rounded-xl p-4">
+         <h4 class="text-gold font-semibold text-sm mb-2"><i data-lucide="eye" class="w-4 h-4 inline mr-1"></i> Visi</h4>
+         <p class="text-navy/70 text-xs">Menjadi lembaga pendidikan Islam terpadu yang unggul dalam membentuk generasi Qurani, berilmu, berakhlak mulia, dan berdaya saing global.</p>
+        </div>
+        <div class="bg-cream rounded-xl p-4">
+         <h4 class="text-gold font-semibold text-sm mb-2"><i data-lucide="target" class="w-4 h-4 inline mr-1"></i> Misi</h4>
+         <p class="text-navy/70 text-xs">Menyelenggarakan pendidikan yang mengintegrasikan ilmu agama dan umum, membangun karakter islami, serta mengembangkan potensi peserta didik secara optimal.</p>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section><!-- INFORMASI ACARA -->
+    <section class="section-hidden py-16 px-4 bg-navy relative overflow-hidden">
+     <div class="absolute inset-0 islamic-pattern opacity-30"></div>
+     <div class="max-w-2xl mx-auto text-center relative z-10">
+      <h2 class="font-display text-2xl md:text-3xl text-white font-bold mb-2">Informasi Acara</h2>
+      <div class="w-16 h-0.5 animate-shimmer mx-auto mb-8"></div>
+      <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-6 md:p-8 border border-gold/30">
+       <h3 class="font-display text-lg text-gold mb-6">Haflah Imtihan dan Pelepasan Siswa Kelas VI</h3>
+       <div class="space-y-4">
+        <div class="flex items-center gap-4 text-left bg-white/5 rounded-xl p-4">
+         <div class="w-12 h-12 bg-gold/20 rounded-full flex items-center justify-center flex-shrink-0">
+          <i data-lucide="calendar" class="w-5 h-5 text-gold"></i>
+         </div>
+         <div>
+          <p class="text-cream/60 text-xs">Hari/Tanggal</p>
+          <p class="text-white font-semibold">Senin, 22 Juni 2026</p>
+         </div>
+        </div>
+        <div class="flex items-center gap-4 text-left bg-white/5 rounded-xl p-4">
+         <div class="w-12 h-12 bg-gold/20 rounded-full flex items-center justify-center flex-shrink-0">
+          <i data-lucide="clock" class="w-5 h-5 text-gold"></i>
+         </div>
+         <div>
+          <p class="text-cream/60 text-xs">Waktu</p>
+          <p class="text-white font-semibold" id="eventTime">08:00 - Selesai</p>
+         </div>
+        </div>
+        <div class="flex items-center gap-4 text-left bg-white/5 rounded-xl p-4">
+         <div class="w-12 h-12 bg-gold/20 rounded-full flex items-center justify-center flex-shrink-0">
+          <i data-lucide="map-pin" class="w-5 h-5 text-gold"></i>
+         </div>
+         <div>
+          <p class="text-cream/60 text-xs">Tempat</p>
+          <p class="text-white font-semibold" id="eventLocation">Aula SDIT Persis Tarogong</p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section><!-- COUNTDOWN -->
+    <section class="section-hidden py-16 px-4 bg-warmWhite">
+     <div class="max-w-2xl mx-auto text-center">
+      <h2 class="font-display text-2xl md:text-3xl text-navy font-bold mb-2">Hitung Mundur</h2>
+      <div class="w-16 h-0.5 animate-shimmer mx-auto mb-8"></div>
+      <div class="grid grid-cols-4 gap-3 md:gap-6 max-w-md mx-auto">
+       <div class="bg-navy rounded-2xl p-3 md:p-5 shadow-lg">
+        <p class="font-display text-2xl md:text-4xl text-gold font-bold" id="cdDays">0</p>
+        <p class="text-cream/70 text-xs mt-1">Hari</p>
+       </div>
+       <div class="bg-navy rounded-2xl p-3 md:p-5 shadow-lg">
+        <p class="font-display text-2xl md:text-4xl text-gold font-bold" id="cdHours">0</p>
+        <p class="text-cream/70 text-xs mt-1">Jam</p>
+       </div>
+       <div class="bg-navy rounded-2xl p-3 md:p-5 shadow-lg">
+        <p class="font-display text-2xl md:text-4xl text-gold font-bold" id="cdMins">0</p>
+        <p class="text-cream/70 text-xs mt-1">Menit</p>
+       </div>
+       <div class="bg-navy rounded-2xl p-3 md:p-5 shadow-lg">
+        <p class="font-display text-2xl md:text-4xl text-gold font-bold" id="cdSecs">0</p>
+        <p class="text-cream/70 text-xs mt-1">Detik</p>
+       </div>
+      </div>
+     </div>
+    </section><!-- GOOGLE MAPS -->
+    <section class="section-hidden py-16 px-4 bg-cream">
+     <div class="max-w-3xl mx-auto text-center">
+      <h2 class="font-display text-2xl md:text-3xl text-navy font-bold mb-2">Lokasi Acara</h2>
+      <div class="w-16 h-0.5 animate-shimmer mx-auto mb-8"></div>
+      <div class="rounded-2xl overflow-hidden shadow-lg border border-gold/20"><img src="https://iili.io/Cqq1fXR.md.png" alt="Lokasi Acara - Gedung Aula Syihabudin" class="w-full h-80 object-cover" loading="lazy" onerror="console.error('Location image failed:', this.src); this.style.background='linear-gradient(135deg,#1a2744,#2a3f6b)';this.alt='Location image unavailable';">
+      </div>
+      <div class="bg-white rounded-2xl shadow-lg border border-gold/20 p-6 mt-4">
+       <p class="text-gold font-display font-bold text-lg mb-2">Gedung Aula Syihabudin</p>
+       <p class="text-navy/70 text-sm leading-relaxed">Pesantren Persis Tarogong, Tarogong, Garut, Jawa Barat</p>
+      </div>
+      <div class="flex gap-3 justify-center mt-4">
+       <a href="https://maps.app.goo.gl/s51RPfmithudu1sT8" target="_blank" rel="noopener noreferrer" class="px-5 py-2 bg-gold text-navy font-semibold rounded-full text-sm hover:bg-goldLight transition-all flex items-center gap-2"> <i data-lucide="navigation" class="w-4 h-4"></i> Buka di Google Maps </a>
+      </div>
+     </div>
+    </section><!-- GALERI -->
+    <section class="section-hidden py-16 px-4 bg-navy islamic-pattern">
+     <div class="max-w-4xl mx-auto text-center">
+      <h2 class="font-display text-2xl md:text-3xl text-white font-bold mb-2">Galeri Kenangan</h2>
+      <div class="w-16 h-0.5 animate-shimmer mx-auto mb-8"></div>
+      <div class="grid grid-cols-2 md:grid-cols-3 gap-3" id="galleryGrid">
+       <div class="gallery-item rounded-xl overflow-hidden aspect-square bg-navyLight flex items-center justify-center" onclick="openLightbox(this)">
+        <div class="text-center p-4"><i data-lucide="book-open" class="w-10 h-10 text-gold mx-auto mb-2"></i>
+         <p class="text-cream/70 text-xs">Belajar Bersama</p>
+        </div>
+       </div>
+       <div class="gallery-item rounded-xl overflow-hidden aspect-square bg-navyLight flex items-center justify-center" onclick="openLightbox(this)">
+        <div class="text-center p-4"><i data-lucide="users" class="w-10 h-10 text-gold mx-auto mb-2"></i>
+         <p class="text-cream/70 text-xs">Kebersamaan</p>
+        </div>
+       </div>
+       <div class="gallery-item rounded-xl overflow-hidden aspect-square bg-navyLight flex items-center justify-center" onclick="openLightbox(this)">
+        <div class="text-center p-4"><i data-lucide="award" class="w-10 h-10 text-gold mx-auto mb-2"></i>
+         <p class="text-cream/70 text-xs">Prestasi</p>
+        </div>
+       </div>
+       <div class="gallery-item rounded-xl overflow-hidden aspect-square bg-navyLight flex items-center justify-center" onclick="openLightbox(this)">
+        <div class="text-center p-4"><i data-lucide="heart" class="w-10 h-10 text-gold mx-auto mb-2"></i>
+         <p class="text-cream/70 text-xs">Persahabatan</p>
+        </div>
+       </div>
+       <div class="gallery-item rounded-xl overflow-hidden aspect-square bg-navyLight flex items-center justify-center" onclick="openLightbox(this)">
+        <div class="text-center p-4"><i data-lucide="graduation-cap" class="w-10 h-10 text-gold mx-auto mb-2"></i>
+         <p class="text-cream/70 text-xs">Wisuda</p>
+        </div>
+       </div>
+       <div class="gallery-item rounded-xl overflow-hidden aspect-square bg-navyLight flex items-center justify-center" onclick="openLightbox(this)">
+        <div class="text-center p-4"><i data-lucide="star" class="w-10 h-10 text-gold mx-auto mb-2"></i>
+         <p class="text-cream/70 text-xs">Momen Spesial</p>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section><!-- RSVP -->
+    <section class="section-hidden py-16 px-4 bg-warmWhite">
+     <div class="max-w-lg mx-auto text-center">
+      <h2 class="font-display text-2xl md:text-3xl text-navy font-bold mb-2">Konfirmasi Kehadiran</h2>
+      <div class="w-16 h-0.5 animate-shimmer mx-auto mb-8"></div>
+      <form id="rsvpForm" class="bg-white rounded-2xl shadow-lg p-6 border border-gold/20 text-left space-y-4">
+       <div>
+        <label for="rsvpName" class="text-navy/70 text-sm font-medium">Nama Lengkap</label> <input type="text" id="rsvpName" class="w-full mt-1 px-4 py-2.5 rounded-xl border border-navy/20 focus:border-gold focus:ring-1 focus:ring-gold outline-none text-sm" placeholder="Masukkan nama Anda" required>
+       </div>
+       <div>
+        <label for="rsvpPhone" class="text-navy/70 text-sm font-medium">Nomor HP</label> <input type="tel" id="rsvpPhone" class="w-full mt-1 px-4 py-2.5 rounded-xl border border-navy/20 focus:border-gold focus:ring-1 focus:ring-gold outline-none text-sm" placeholder="08xxxxxxxxxx" required>
+       </div>
+       <div>
+        <label class="text-navy/70 text-sm font-medium">Status Kehadiran</label>
+        <div class="grid grid-cols-2 gap-3 mt-2">
+         <label class="flex items-center gap-2 bg-cream rounded-xl p-3 cursor-pointer border border-transparent has-[:checked]:border-gold has-[:checked]:bg-gold/10 transition-all"> <input type="radio" name="attendance" value="hadir" class="accent-gold" required> <span class="text-sm text-navy">Hadir</span> </label> <label class="flex items-center gap-2 bg-cream rounded-xl p-3 cursor-pointer border border-transparent has-[:checked]:border-gold has-[:checked]:bg-gold/10 transition-all"> <input type="radio" name="attendance" value="tidak_hadir"> <span class="text-sm text-navy">Tidak Hadir</span> </label>
+        </div>
+       </div><button type="submit" id="rsvpBtn" class="w-full py-3 bg-navy text-white font-semibold rounded-xl hover:bg-navyLight transition-all flex items-center justify-center gap-2"> <i data-lucide="send" class="w-4 h-4"></i> Kirim RSVP </button>
+       <div id="rsvpMsg" class="hidden text-center text-sm py-2 rounded-xl"></div>
+      </form>
+     </div>
+    </section><!-- UCAPAN & DOA -->
+    <section class="section-hidden py-16 px-4 bg-cream">
+     <div class="max-w-lg mx-auto text-center">
+      <h2 class="font-display text-2xl md:text-3xl text-navy font-bold mb-2">Ucapan &amp; Doa</h2>
+      <div class="w-16 h-0.5 animate-shimmer mx-auto mb-8"></div>
+      <form id="wishForm" class="bg-white rounded-2xl shadow-lg p-6 border border-gold/20 text-left space-y-4 mb-6">
+       <div>
+        <label for="wishName" class="text-navy/70 text-sm font-medium">Nama</label> <input type="text" id="wishName" class="w-full mt-1 px-4 py-2.5 rounded-xl border border-navy/20 focus:border-gold focus:ring-1 focus:ring-gold outline-none text-sm" placeholder="Nama Anda" required>
+       </div>
+       <div>
+        <label for="wishMsg" class="text-navy/70 text-sm font-medium">Ucapan &amp; Doa</label> <textarea id="wishMsg" rows="3" class="w-full mt-1 px-4 py-2.5 rounded-xl border border-navy/20 focus:border-gold focus:ring-1 focus:ring-gold outline-none text-sm resize-none" placeholder="Tulis ucapan dan doa terbaik..." required></textarea>
+       </div><button type="submit" id="wishBtn" class="w-full py-3 bg-gold text-navy font-semibold rounded-xl hover:bg-goldLight transition-all flex items-center justify-center gap-2"> <i data-lucide="message-circle" class="w-4 h-4"></i> Kirim Ucapan </button>
+       <div id="wishFormMsg" class="hidden text-center text-sm py-2 rounded-xl"></div>
+      </form>
+      <div id="wishesList" class="space-y-3 mb-4">
+       <!-- top 5 wishes rendered here -->
+      </div><button onclick="toggleAllWishes()" id="showAllBtn" class="w-full py-2 border-2 border-gold text-gold font-semibold rounded-xl hover:bg-gold/10 transition-all text-sm">Lihat Semua Ucapan</button>
+      <div id="allWishesModal" class="hidden fixed inset-0 bg-black/70 z-50 flex items-center justify-center p-4" onclick="if(event.target===this) toggleAllWishes()">
+       <div class="bg-white rounded-2xl p-6 max-w-lg w-full max-h-96 overflow-y-auto">
+        <div class="flex justify-between items-center mb-4">
+         <h3 class="font-display text-xl text-navy">Semua Ucapan &amp; Doa</h3><button onclick="toggleAllWishes()" class="text-navy/50 hover:text-navy"><i data-lucide="x" class="w-5 h-5"></i></button>
+        </div>
+        <div id="allWishesList" class="space-y-3">
+         <!-- all wishes rendered here -->
+        </div>
+       </div>
+      </div>
+     </div>
+    </section><!-- FOOTER -->
+    <footer class="py-12 px-4 bg-navy text-center relative overflow-hidden">
+     <div class="absolute inset-0 islamic-pattern opacity-20"></div>
+     <div class="relative z-10 max-w-md mx-auto"><img src="https://iili.io/qBe3sYG.md.png" alt="SDIT Logo" class="w-12 h-12 mx-auto mb-4" loading="lazy" onerror="console.error('Logo failed:', this.src); this.style.display='none';">
+      <p class="font-display text-lg text-gold mb-1">SDIT Persis Tarogong</p>
+      <p class="text-cream/70 text-sm leading-relaxed mb-4" id="footerMsg">Terima kasih atas doa dan kehadiran Bapak/Ibu dalam momen berharga ini.</p>
+      <div class="w-16 h-0.5 bg-gold/40 mx-auto mb-4"></div>
+      <p class="text-cream/50 text-xs">Haflatul Wada Santri Angkatan XXIII © 2026</p>
+     </div>
+    </footer>
+   </div><!-- end mainContent --> <!-- MUSIC PLAYER -->
+   <div id="musicPlayer" class="fixed bottom-4 right-4 z-50 hidden">
+    <button onclick="toggleMusic()" class="w-12 h-12 bg-navy rounded-full shadow-lg flex items-center justify-center border-2 border-gold/50 hover:scale-110 transition-transform"> <i data-lucide="music" class="w-5 h-5 text-gold" id="musicIcon"></i> </button>
+   </div><!-- LIGHTBOX -->
+   <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <div class="text-center text-white p-8">
+     <p class="font-display text-xl text-gold">Galeri Kenangan</p>
+     <p class="text-cream/70 text-sm mt-2">Foto akan ditampilkan di sini</p><button class="mt-4 px-4 py-2 bg-gold/20 rounded-full text-gold text-sm">Tutup</button>
+    </div>
+   </div>
+  </div><!-- end app-wrapper -->
+  <script>
+// ===== GUEST NAME FROM URL =====
+function updateGuestName() {
+    const urlParams = new URLSearchParams(window.location.search);
+    const tamu = urlParams.get('to') || urlParams.get('tamu');
+    if (tamu) {
+        document.getElementById('guestName').textContent = `Bapak/Ibu ${decodeURIComponent(tamu)}`;
+    }
+}
+updateGuestName();
+window.addEventListener('load', updateGuestName);
+
+// ===== PARTICLES =====
+(function createParticles() {
+    const container = document.getElementById('particles');
+    for (let i = 0; i < 20; i++) {
+        const p = document.createElement('div');
+        p.className = 'particle';
+        p.style.left = Math.random() * 100 + '%';
+        p.style.top = Math.random() * 100 + '%';
+        p.style.animationDelay = Math.random() * 3 + 's';
+        p.style.width = (3 + Math.random() * 5) + 'px';
+        p.style.height = p.style.width;
+        container.appendChild(p);
+    }
+})();
+
+// ===== CONFETTI =====
+function launchConfetti() {
+    const colors = ['#d4a853','#f0d48a','#1a2744','#ffffff','#faf6f0'];
+    for (let i = 0; i < 50; i++) {
+        const c = document.createElement('div');
+        c.className = 'confetti-piece';
+        c.style.left = Math.random() * 100 + '%';
+        c.style.background = colors[Math.floor(Math.random() * colors.length)];
+        c.style.animationDelay = Math.random() * 1.5 + 's';
+        c.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+        c.style.transform = `rotate(${Math.random()*360}deg)`;
+        document.body.appendChild(c);
+        setTimeout(() => c.remove(), 4500);
+    }
+}
+
+// ===== OPEN INVITATION =====
+function openInvitation() {
+    document.getElementById('coverSection').style.display = 'none';
+    document.getElementById('mainContent').classList.remove('hidden');
+    document.getElementById('musicPlayer').classList.remove('hidden');
+    launchConfetti();
+    observeSections();
+    startCountdown();
+    // Auto-play music after opening invitation
+    const audio = document.getElementById('backgroundMusic');
+    audio.play().catch(e => console.log('Autoplay prevented'));
+    isPlaying = true;
+    document.getElementById('musicIcon').setAttribute('data-lucide','pause');
+    lucide.createIcons();
+}
+
+// ===== SCROLL ANIMATIONS =====
+function observeSections() {
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+            if (e.isIntersecting) e.target.classList.add('section-visible');
+        });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.section-hidden').forEach(s => observer.observe(s));
+}
+
+// ===== COUNTDOWN =====
+function startCountdown() {
+    const target = new Date('2026-06-22T08:00:00').getTime();
+    setInterval(() => {
+        const now = Date.now();
+        const diff = target - now;
+        if (diff <= 0) return;
+        document.getElementById('cdDays').textContent = Math.floor(diff / 86400000);
+        document.getElementById('cdHours').textContent = Math.floor((diff % 86400000) / 3600000);
+        document.getElementById('cdMins').textContent = Math.floor((diff % 3600000) / 60000);
+        document.getElementById('cdSecs').textContent = Math.floor((diff % 60000) / 1000);
+    }, 1000);
+}
+
+// ===== MUSIC =====
+let audioCtx, oscillator, isPlaying = false;
+function toggleMusic() {
+    const audio = document.getElementById('backgroundMusic');
+    if (isPlaying) {
+        audio.pause();
+        isPlaying = false;
+        document.getElementById('musicIcon').setAttribute('data-lucide','music');
+    } else {
+        audio.play().catch(e => console.log('Autoplay prevented'));
+        isPlaying = true;
+        document.getElementById('musicIcon').setAttribute('data-lucide','pause');
+    }
+    lucide.createIcons();
+}
+
+// Autoplay music on first interaction
+document.addEventListener('click', function autoplayMusic() {
+    const audio = document.getElementById('backgroundMusic');
+    audio.play().catch(e => console.log('Autoplay prevented'));
+    isPlaying = true;
+    document.removeEventListener('click', autoplayMusic);
+}, { once: true });
+
+// ===== LIGHTBOX =====
+function openLightbox(el) { document.getElementById('lightbox').classList.add('active'); }
+function closeLightbox() { document.getElementById('lightbox').classList.remove('active'); }
+
+// ===== DATA SDK =====
+let allRecords = [];
+let recordCount = 0;
+
+const dataHandler = {
+    onDataChanged(data) {
+        allRecords = data;
+        recordCount = data.length;
+        renderWishes(data.filter(r => r.type === 'wish'));
+    }
+};
+
+function renderWishes(wishes) {
+    const container = document.getElementById('wishesList');
+    const allContainer = document.getElementById('allWishesList');
+    const existing = new Map([...container.children].map(el => [el.dataset.id, el]));
+    const allExisting = new Map([...allContainer.children].map(el => [el.dataset.id, el]));
+    
+    const sorted = wishes.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+    const top5 = sorted.slice(0, 5);
+    
+    // Render top 5
+    top5.forEach(w => {
+        if (existing.has(w.__backendId)) {
+            existing.delete(w.__backendId);
+        } else {
+            const div = document.createElement('div');
+            div.dataset.id = w.__backendId;
+            div.className = 'bg-white rounded-xl p-4 text-left shadow-sm border border-gold/10';
+            div.innerHTML = `<p class="font-semibold text-navy text-sm">${escapeHtml(w.name)}</p><p class="text-navy/70 text-xs mt-1">${escapeHtml(w.message)}</p><p class="text-navy/40 text-xs mt-2">${new Date(w.created_at).toLocaleDateString('id-ID')}</p>`;
+            container.appendChild(div);
+        }
+    });
+    existing.forEach(el => el.remove());
+    
+    // Render all wishes
+    sorted.forEach(w => {
+        if (allExisting.has(w.__backendId)) {
+            allExisting.delete(w.__backendId);
+        } else {
+            const div = document.createElement('div');
+            div.dataset.id = w.__backendId;
+            div.className = 'bg-cream rounded-xl p-4 text-left border border-gold/10';
+            div.innerHTML = `<p class="font-semibold text-navy text-sm">${escapeHtml(w.name)}</p><p class="text-navy/70 text-xs mt-1">${escapeHtml(w.message)}</p><p class="text-navy/40 text-xs mt-2">${new Date(w.created_at).toLocaleDateString('id-ID')}</p>`;
+            allContainer.appendChild(div);
+        }
+    });
+    allExisting.forEach(el => el.remove());
+    
+    document.getElementById('showAllBtn').textContent = `Lihat Semua Ucapan (${sorted.length})`;
+}
+
+function escapeHtml(t) { const d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
+
+function toggleAllWishes() {
+    const modal = document.getElementById('allWishesModal');
+    modal.classList.toggle('hidden');
+}
+
+// RSVP Form
+document.getElementById('rsvpForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    if (recordCount >= 999) { showMsg('rsvpMsg', 'Batas data tercapai.', false); return; }
+    const btn = document.getElementById('rsvpBtn');
+    btn.disabled = true; btn.textContent = 'Mengirim...';
+    const result = await window.dataSdk.create({
+        type: 'rsvp',
+        name: document.getElementById('rsvpName').value,
+        phone: document.getElementById('rsvpPhone').value,
+        attendance: document.querySelector('input[name="attendance"]:checked')?.value || '',
+        message: '',
+        created_at: new Date().toISOString()
+    });
+    btn.disabled = false; btn.innerHTML = '<i data-lucide="send" class="w-4 h-4"></i> Kirim RSVP'; lucide.createIcons();
+    if (result.isOk) { showMsg('rsvpMsg', 'Terima kasih! RSVP berhasil dikirim.', true); this.reset(); }
+    else { showMsg('rsvpMsg', 'Gagal mengirim. Coba lagi.', false); }
+});
+
+// Wish Form
+document.getElementById('wishForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    if (recordCount >= 999) { showMsg('wishFormMsg', 'Batas data tercapai.', false); return; }
+    const btn = document.getElementById('wishBtn');
+    btn.disabled = true; btn.textContent = 'Mengirim...';
+    const result = await window.dataSdk.create({
+        type: 'wish',
+        name: document.getElementById('wishName').value,
+        phone: '',
+        attendance: '',
+        message: document.getElementById('wishMsg').value,
+        created_at: new Date().toISOString()
+    });
+    btn.disabled = false; btn.innerHTML = '<i data-lucide="message-circle" class="w-4 h-4"></i> Kirim Ucapan'; lucide.createIcons();
+    if (result.isOk) { showMsg('wishFormMsg', 'Ucapan berhasil dikirim!', true); this.reset(); }
+    else { showMsg('wishFormMsg', 'Gagal mengirim. Coba lagi.', false); }
+});
+
+function showMsg(id, text, success) {
+    const el = document.getElementById(id);
+    el.className = `text-center text-sm py-2 rounded-xl ${success ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}`;
+    el.textContent = text;
+    el.classList.remove('hidden');
+    setTimeout(() => el.classList.add('hidden'), 3000);
+}
+
+// ===== ELEMENT SDK =====
+const defaultConfig = {
+    background_color: '#1a2744',
+    surface_color: '#fefcf9',
+    text_color: '#1a2744',
+    primary_action_color: '#d4a853',
+    secondary_action_color: '#2a3f6b',
+    font_family: 'Playfair Display',
+    font_size: 16,
+    event_time: '08:00 - Selesai',
+    event_location: 'Aula SDIT Persis Tarogong',
+    maps_embed: '',
+    footer_message: 'Terima kasih atas doa dan kehadiran Bapak/Ibu dalam momen berharga ini.'
+};
+
+window.elementSdk.init({
+    defaultConfig,
+    onConfigChange: async (config) => {
+        document.getElementById('eventTime').textContent = config.event_time || defaultConfig.event_time;
+        document.getElementById('eventLocation').textContent = config.event_location || defaultConfig.event_location;
+        document.getElementById('footerMsg').textContent = config.footer_message || defaultConfig.footer_message;
+        if (config.maps_embed) document.getElementById('mapsEmbed').src = config.maps_embed;
+        
+        const font = config.font_family || defaultConfig.font_family;
+        document.querySelectorAll('.font-display').forEach(el => el.style.fontFamily = `${font}, serif`);
+    },
+    mapToCapabilities: (config) => ({
+        recolorables: [
+            { get: () => config.background_color || defaultConfig.background_color, set: (v) => { config.background_color = v; window.elementSdk.setConfig({background_color:v}); }},
+            { get: () => config.surface_color || defaultConfig.surface_color, set: (v) => { config.surface_color = v; window.elementSdk.setConfig({surface_color:v}); }},
+            { get: () => config.text_color || defaultConfig.text_color, set: (v) => { config.text_color = v; window.elementSdk.setConfig({text_color:v}); }},
+            { get: () => config.primary_action_color || defaultConfig.primary_action_color, set: (v) => { config.primary_action_color = v; window.elementSdk.setConfig({primary_action_color:v}); }},
+            { get: () => config.secondary_action_color || defaultConfig.secondary_action_color, set: (v) => { config.secondary_action_color = v; window.elementSdk.setConfig({secondary_action_color:v}); }}
+        ],
+        borderables: [],
+        fontEditable: { get: () => config.font_family || defaultConfig.font_family, set: (v) => { config.font_family = v; window.elementSdk.setConfig({font_family:v}); }},
+        fontSizeable: { get: () => config.font_size || defaultConfig.font_size, set: (v) => { config.font_size = v; window.elementSdk.setConfig({font_size:v}); }}
+    }),
+    mapToEditPanelValues: (config) => new Map([
+        ['event_time', config.event_time || defaultConfig.event_time],
+        ['event_location', config.event_location || defaultConfig.event_location],
+        ['maps_embed', config.maps_embed || defaultConfig.maps_embed],
+        ['footer_message', config.footer_message || defaultConfig.footer_message]
+    ])
+});
+
+// Init Data SDK
+(async () => {
+    const r = await window.dataSdk.init(dataHandler);
+    if (!r.isOk) console.error('Data SDK init failed');
+})();
+
+// Lucide init
+lucide.createIcons();
+</script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a084d6529ee2fd8b',t:'MTc4MDg4OTYyOA=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
